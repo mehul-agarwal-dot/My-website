@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+<a class="page-home-btn" id="pageHomeBtn" href="./index.html#products">Back Home</a>
+<div class="container">
+    <form id="signupForm">
+        <h2>Sign Up</h2>
+
+        <div class="input-box">
+            <input type="text" id="newUsername" placeholder="Username" required minlength="3" maxlength="30" pattern="^[A-Za-z0-9](?:[A-Za-z0-9._-]{1,28}[A-Za-z0-9])?$" title="Username must be 3-30 characters and can use letters, numbers, dot, underscore, or hyphen.">
+            <i class="fas fa-user"></i>
+        </div>
+
+        <div class="input-box">
+            <input type="email" id="email" placeholder="Email" required>
+            <i class="fas fa-envelope"></i>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="newPassword" placeholder="Password" required>
+            <i class="fas fa-eye toggle-password" id="togglePassword" data-target="newPassword"></i>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            <i class="fas fa-eye toggle-password" id="toggleConfirm" data-target="confirmPassword"></i>
+        </div>
+
+        <button type="submit" class="btn" id="signupBtn">Sign Up</button>
+
+        <div class="register">
+            <p>Already have an account? <a href="login.html">Login</a></p>
+        </div>
+    </form>
+</div>
+
+<div id="toastBox"></div>
+<div class="auth-welcome-overlay" id="authWelcomeOverlay" aria-hidden="true">
+    <canvas id="authWelcomeCanvas" class="auth-welcome-canvas"></canvas>
+</div>
+<script src="js/click-spark.js"></script>
+<script src="js/auth-welcome.js"></script>
+<script src="js/signup.js"></script>
+<script>
+  (function () {
+    const homeBtn = document.getElementById("pageHomeBtn");
+    if (!homeBtn) return;
+
+    homeBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      window.location.href = new URL("index.html#products", window.location.href).href;
+    });
+  })();
+</script>
+</body>
+</html>

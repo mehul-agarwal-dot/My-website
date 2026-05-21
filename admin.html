@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Activity - Admin</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@700&f[]=satoshi@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Satoshi, Arial, sans-serif;
+    }
+
+    body {
+      background: #0f0f1a;
+      color: #fff;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-family: "Clash Display", sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .btn.home {
+      background: #00c6ff;
+    }
+
+    .btn.clear {
+      background: #ff4d4d;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .meta {
+      font-family: "IBM Plex Mono", monospace;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #c9d0ff;
+      font-size: 14px;
+    }
+
+    .notice {
+      font-family: "IBM Plex Mono", monospace;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffd38a;
+      font-size: 14px;
+      display: none;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      max-height: 70vh;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 14px;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 15, 26, 0.95);
+    }
+
+    .empty {
+      padding: 20px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>Login Activity</h1>
+    <div class="actions">
+      <button class="btn home" onclick="window.location.href='index.html'">Home</button>
+      <button class="btn clear" id="clearBtn">Clear Data</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="meta" id="countText">Total records: 0</div>
+    <div class="notice" id="statusText"></div>
+
+    <div class="table-wrap" id="tableWrap">
+      <table id="activityTable" style="display:none;">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Source</th>
+            <th>Login Time</th>
+            <th>Browser</th>
+          </tr>
+        </thead>
+        <tbody id="activityBody"></tbody>
+      </table>
+
+      <div class="empty" id="emptyState">No login activity yet.</div>
+    </div>
+  </div>
+
+  <script>
+    const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+    if (!isLoggedIn) {
+      window.location.href = "login.html";
+    }
+
+    const key = "loginActivity";
+    const activityEndpoints = ["/.netlify/functions/login-activity", "/api/login-activity"];
+
+    function renderActivity(records, statusMessage) {
+      const body = document.getElementById("activityBody");
+      const table = document.getElementById("activityTable");
+      const empty = document.getElementById("emptyState");
+      const countText = document.getElementById("countText");
+      const statusText = document.getElementById("statusText");
+
+      countText.textContent = "Total records: " + records.length;
+      body.innerHTML = "";
+
+      if (statusMessage) {
+        statusText.textContent = statusMessage;
+        statusText.style.display = "block";
+      } else {
+        statusText.textContent = "";
+        statusText.style.display = "none";
+      }
+
+      if (!records.length) {
+        table.style.display = "none";
+        empty.style.display = "block";
+        return;
+      }
+
+      table.style.display = "table";
+      empty.style.display = "none";
+
+      records.forEach((row, index) => {
+        const tr = document.createElement("tr");
+        const readableTime = row.loginAt
+          ? new Date(row.loginAt).toLocaleString()
+          : "-";
+        const values = [
+          String(index + 1),
+          row.username || "-",
+          row.email || "-",
+          row.source || "login",
+          readableTime,
+          row.userAgent || "-"
+        ];
+
+        values.forEach((value) => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        });
+
+        body.appendChild(tr);
+      });
+    }
+
+    async function fetchActivityFromServer() {
+      for (const endpoint of activityEndpoints) {
+        try {
+          const response = await fetch(endpoint);
+          const data = await response.json().catch(() => ({}));
+
+          if (!response.ok) {
+            continue;
+          }
+
+          return {
+            records: Array.isArray(data.records) ? data.records : [],
+            source: "server"
+          };
+        } catch (_error) {
+          // Try the next endpoint.
+        }
+      }
+
+      return null;
+    }
+
+    async function loadActivity() {
+      const serverActivity = await fetchActivityFromServer();
+      if (serverActivity) {
+        renderActivity(serverActivity.records, "");
+        return;
+      }
+
+      const records = JSON.parse(localStorage.getItem(key)) || [];
+      renderActivity(
+        records,
+        "Shared login storage is unavailable right now, so this page is showing only this browser's saved records."
+      );
+    }
+
+    async function clearServerActivity() {
+      for (const endpoint of activityEndpoints) {
+        try {
+          const response = await fetch(endpoint, { method: "DELETE" });
+          if (response.ok) {
+            return true;
+          }
+        } catch (_error) {
+          // Try the next endpoint.
+        }
+      }
+
+      return false;
+    }
+
+    document.getElementById("clearBtn").addEventListener("click", async () => {
+      const ok = window.confirm("Are you sure you want to clear all login activity?");
+      if (!ok) return;
+
+      const clearedOnServer = await clearServerActivity();
+      localStorage.removeItem(key);
+      await loadActivity();
+
+      if (!clearedOnServer) {
+        const statusText = document.getElementById("statusText");
+        statusText.textContent = "Server records could not be cleared, so only this browser's saved data was removed.";
+        statusText.style.display = "block";
+      }
+    });
+
+    loadActivity();
+  </script>
+  <script src="js/click-spark.js"></script>
+</body>
+</html>

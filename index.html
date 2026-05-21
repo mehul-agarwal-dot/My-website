@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404study</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@700&f[]=satoshi@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script defer src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script defer src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8159293561867607"
+     crossorigin="anonymous"></script>
+</head>
+
+<body>
+<script>
+  localStorage.setItem("isLoggedIn", "true");
+</script>
+<div class="anti-gravity-bg" aria-hidden="true">
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+  <span class="ag-particle"></span>
+</div>
+<div class="page-intro-overlay" id="pageIntroOverlay" aria-hidden="true">
+  <div class="page-intro-stack">
+    <canvas id="pageIntroTop" class="page-intro-top"></canvas>
+    <canvas id="pageIntroBottom" class="page-intro-bottom"></canvas>
+  </div>
+</div>
+    <script>
+    // ðŸ”’ CHECK LOGIN
+    let isLoggedIn = localStorage.getItem("isLoggedIn");
+
+    if (isLoggedIn !== "true") {
+        // âŒ NOT LOGGED IN â†’ REDIRECT
+        window.location.href = "login.html";
+    }
+</script>
+<!-- ðŸ”¥ SVG GOO FILTER -->
+<svg style="position:absolute; width:0; height:0;">
+  <filter id="goo">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"/>
+    <feColorMatrix in="blur" mode="matrix"
+      values="
+        1 0 0 0 0  
+        0 1 0 0 0  
+        0 0 1 0 0  
+        0 0 0 25 -10"/>
+  </filter>
+</svg>
+
+<!-- NAVBAR -->
+<header class="header">
+    <nav class="navbar">
+         <div class="nav-container">
+
+    <div class="logo" aria-label="404 Study Smart 360">
+        <img class="logo-image" src="sphere.png" alt="404 Study Smart 360 sphere logo">
+        <div class="logo-text-group">
+            <span class="logo-wordmark">404STUDY</span>
+            <span class="logo-tagline">SMART 360</span>
+        </div>
+    </div>
+
+    <ul class="nav-menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+
+    <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileCardNav">
+        <span class="mobile-nav-line"></span>
+        <span class="mobile-nav-line"></span>
+    </button>
+
+<!-- âœ… MOVE HERE -->
+<div class="goo-wrapper">
+    <div class="blob"></div>
+</div>
+
+            <div class="nav-icons"><button class="login-btn" id="logoutBtn">Logout</button>
+</div>
+
+        </div>
+        <div class="mobile-card-nav" id="mobileCardNav" aria-hidden="true">
+            <article class="mobile-nav-card mobile-nav-card-primary">
+                <div class="mobile-nav-card-label">Navigate</div>
+                <div class="mobile-nav-card-links">
+                    <a class="mobile-nav-card-link" href="#home">Home</a>
+                    <a class="mobile-nav-card-link" href="#products">Products</a>
+                </div>
+            </article>
+            <article class="mobile-nav-card mobile-nav-card-secondary">
+                <div class="mobile-nav-card-label">Explore</div>
+                <div class="mobile-nav-card-links">
+                    <a class="mobile-nav-card-link" href="#why">About</a>
+                    <a class="mobile-nav-card-link" href="#samples">Samples</a>
+                    <a class="mobile-nav-card-link" href="#feedback">Feedback</a>
+                </div>
+            </article>
+            <article class="mobile-nav-card mobile-nav-card-accent">
+                <div class="mobile-nav-card-label">Connect</div>
+                <div class="mobile-nav-card-links">
+                    <a class="mobile-nav-card-link" href="#contact">Contact</a>
+                    <button type="button" class="mobile-nav-card-link mobile-nav-card-button" id="mobileLogoutBtn">Logout</button>
+                </div>
+            </article>
+        </div>
+    </nav>
+</header>
+
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-copy">
+        <span class="hero-kicker">AI-Powered Notes for Smarter Learning</span>
+        <h1 class="hero-title">
+            <span class="hero-title-top">Your Notes.</span><br>
+            <span class="hero-title-bottom">Your Way.</span>
+        </h1>
+        <p class="hero-subcopy">Create, customize, and organize notes that fit your learning style.</p>
+        <div class="hero-actions">
+            <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView({ behavior: 'smooth' })">
+                <span>Get Started for Free</span>
+            </button>
+            <a class="hero-secondary-btn" href="#samples">
+                <span class="hero-secondary-btn-icon" aria-hidden="true"></span>
+                <span>Watch Demo</span>
+            </a>
+        </div>
+        <div class="hero-trust">
+            <span class="hero-trust-label">Trusted by students at</span>
+            <div class="hero-trust-logos" aria-hidden="true">
+                <span>MIT</span>
+                <span>Harvard</span>
+                <span>Berkeley</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-workspace-shell" aria-hidden="true">
+        <div id="heroWorkspaceMount" class="hero-workspace-mount"></div>
+    </div>
+</section>
+
+
+<!-- PRODUCTS -->
+<section id="products" class="products">
+    
+    <div class="container">
+        <h2 class="section-title">Products</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+</section>
+<section class="why-section" id="why">
+  <div class="container">
+    <h2 class="section-title">Why Choose Us?</h2>
+
+    <div class="why-cards">
+
+      <div class="why-card">
+        <i class="fas fa-bolt"></i>
+        <h3>Customisable Access</h3>
+        <p>Get your study materials after purchase </br> first time in India.</p>
+      </div>
+
+      <div class="why-card">
+        <i class="fas fa-book"></i>
+        <h3>Premium Notes</h3>
+        <p>Well-structured content made for better understanding with new syllabus.</p>
+      </div>
+
+      <div class="why-card">
+        <i class="fas fa-lock"></i>
+        <h3>Secure System</h3>
+        <p>Your data and payments are completely safe.</p>
+      </div>
+
+      <div class="why-card">
+        <i class="fas fa-star"></i>
+        <h3>Exam Ready Content</h3>
+
+        <p>Made to help you score better.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="sample-section" id="samples">
+    <div class="container">
+        <h2 class="section-title">Sample Products</h2>
+        <div class="sample-grid">
+            <article class="sample-card">
+                <div class="sample-card-copy">
+                    <span class="sample-badge">Free Preview</span>
+                    <h3>Sample PDF Notes</h3>
+                    <p>Check the structure, handwriting quality, topic flow, and explanation style before you place an order.</p>
+                    <ul class="sample-points">
+                        <li>Clean PDF layout</li>
+                        <li>Exam-focused content style</li>
+                        <li>Quick preview before purchase</li>
+                    </ul>
+                    <a class="sample-btn" href="chapter1.pdf" target="_blank" rel="noopener noreferrer">Open Sample PDF</a>
+                </div>
+                <div class="sample-preview" aria-hidden="true">
+                    <div class="sample-preview-glow"></div>
+                    <div class="sample-cover-frame">
+                        <div class="sample-cover-spine"></div>
+                        <div class="sample-cover">
+                            <span class="sample-cover-tag">404STUDY</span>
+                            <h4>Sample Notes</h4>
+                            <p>Preview Edition</p>
+                            <div class="sample-cover-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="sample-cover-badge">PDF</div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+<section class="feedback-section" id="feedback">
+    <div class="container">
+        <div class="feedback-shell">
+            <div class="feedback-copy">
+                <span class="feedback-badge">Your Feedback</span>
+                <h2 class="section-title">Drop Your Review Into Our Orbit</h2>
+                <p>Tap the mood that matches your experience, then leave a note. Short, honest feedback helps us polish every chapter and every product.</p>
+                <div class="feedback-orbit-board" aria-hidden="true">
+                    <div class="feedback-orbit-core">
+                        <span>404</span>
+                    </div>
+                    <div class="feedback-orbit-ring feedback-orbit-ring-one">
+                        <span>Fast</span>
+                    </div>
+                    <div class="feedback-orbit-ring feedback-orbit-ring-two">
+                        <span>Clear</span>
+                    </div>
+                    <div class="feedback-orbit-chip feedback-orbit-chip-one">Notes</div>
+                    <div class="feedback-orbit-chip feedback-orbit-chip-two">Ideas</div>
+                    <div class="feedback-orbit-chip feedback-orbit-chip-three">Voice</div>
+                </div>
+            </div>
+
+            <form class="feedback-form" id="feedbackForm">
+                <div class="feedback-celebration" id="feedbackCelebration" aria-hidden="true"></div>
+                <div class="feedback-panel-head">
+                    <span class="feedback-panel-kicker">Quick Review</span>
+                    <p>Choose a mood card, then send us your honest thoughts.</p>
+                </div>
+                <div class="feedback-options" role="radiogroup" aria-label="Select your review">
+                    <label class="feedback-option">
+                        <input type="radio" name="feedbackMood" value="bad">
+                        <span class="feedback-emoji-wrap">
+                            <span class="feedback-emoji">&#128533;</span>
+                        </span>
+                        <span class="feedback-label">Bad</span>
+                        <span class="feedback-subtext">Needs work</span>
+                    </label>
+
+                    <label class="feedback-option">
+                        <input type="radio" name="feedbackMood" value="good">
+                        <span class="feedback-emoji-wrap">
+                            <span class="feedback-emoji">&#128578;</span>
+                        </span>
+                        <span class="feedback-label">Good</span>
+                        <span class="feedback-subtext">Pretty helpful</span>
+                    </label>
+
+                    <label class="feedback-option">
+                        <input type="radio" name="feedbackMood" value="amazing">
+                        <span class="feedback-emoji-wrap">
+                            <span class="feedback-emoji">&#129321;</span>
+                        </span>
+                        <span class="feedback-label">Amazing</span>
+                        <span class="feedback-subtext">Loved it</span>
+                    </label>
+                </div>
+
+                <div class="feedback-message-layout">
+                    <label class="feedback-message-box" for="feedbackMessage">
+                        <span>Write your feedback</span>
+                        <textarea id="feedbackMessage" name="feedbackMessage" placeholder="Tell us what you liked, what can be better, or what you want next..." required></textarea>
+                    </label>
+                    <div class="feedback-side-note" aria-hidden="true">
+                        <span class="feedback-side-kicker">Best feedback</span>
+                        <strong>Specific and short</strong>
+                        <p>Example: "Amazing notes, but add more diagrams in science chapters."</p>
+                    </div>
+                </div>
+
+                <div class="feedback-actions">
+                    <button type="submit" class="sample-btn feedback-submit-btn">Send Feedback</button>
+                    <p class="feedback-status" id="feedbackStatus" aria-live="polite"></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <h2 class="section-title">Connect With Us</h2>
+
+        <div class="contact-cards">
+            <div id="toast">
+  <div class="toast-icon">Hey!</div>
+  <div class="toast-text">
+    <strong>Success</strong>
+    <p>Class purchased successfully</p>
+  </div>
+</div>
+
+       
+
+            <!-- INSTAGRAM -->
+            <a href="https://www.instagram.com/404study.official/?hl=en" target="_blank" rel="noopener noreferrer" class="contact-card insta-card">
+                <span class="ripple"></span>
+                <i class="fab fa-instagram"></i>
+                <h3>Instagram</h3>
+                <p>Follow us for updates</p>
+            </a>
+
+            <!-- EMAIL -->
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=404study.team@gmail.com&su=Study%20Material%20Inquiry&body=Hi%20I%20am%20interested%20in%20your%20premium%20study%20materials"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contact-card email-card">
+                <span class="ripple"></span>
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>Send us your questions</p>
+            </a>
+
+            <!-- WHATSAPP -->
+            <a href="https://wa.me/917976884740?text=Welcome%21%20How%20can%20404%20Study%20help%20you%3F"
+               target="_blank"
+               rel="noopener noreferrer"
+                class="contact-card phone-card">
+                <span class="ripple"></span>
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <p>Start a quick chat</p>
+            </a>
+        </div>
+
+    </div>
+</section>
+<div class="feedback-thankyou-overlay" id="feedbackThankyouOverlay" aria-hidden="true">
+    <div class="feedback-thankyou-card">
+        <div class="feedback-thankyou-orb"></div>
+        <span class="feedback-thankyou-kicker">Feedback Sent</span>
+        <h3>Thank You</h3>
+        <p>Your feedback means a lot to us.</p>
+    </div>
+</div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="js/click-spark.js"></script>
+<script src="js/index-intro.js"></script>
+<script src="js/hero-workspace.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
